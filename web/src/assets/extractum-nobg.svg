@@ -1,0 +1,9 @@
+<div style="min-height: 100vh; background-color: #09090b; display: flex; align-items: center; justify-content: center; gap: 48px; padding: 32px; margin: 0;">
+  <div style="display: inline-flex; align-items: center; gap: 10px; user-select: none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 5 20 18" fill="none" style="width: 32px; height: 32px;">
+      <path d="M8.5 7.5H6V20.5H8.5" stroke="#FFBF00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M19.5 7.5H22V20.5H19.5" stroke="#FFBF00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M16.5 9.5H11.5V18.5H16.5M11.5 14H15.5" stroke="#f4f4f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+</div>
