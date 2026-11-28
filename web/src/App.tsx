@@ -1,32 +1,17 @@
-import { AuthProvider, useAuth } from './features/auth/AuthContext';
-import { GoogleLoginButton } from './features/auth/GoogleLoginButton';
+import DashboardPage from "./pages/DashboardPage";
+import LandingPage from "./pages/LandingPage";
+import { useAuth } from "./features/auth/AuthContext";
 
-function MainContent() {
-  const { user, isLoading, logout } = useAuth();
+export function App() {
+  const { user, isLoading } = useAuth();
 
-  if (isLoading) return <div>Загрузка...</div>;
-
-  if (!user) {
+  if (isLoading) {
     return (
-      <div style={{ padding: 40 }}>
-        <h1>Extractum</h1>
-        <GoogleLoginButton />
+      <div className="h-screen flex items-center justify-center bg-zinc-950 text-zinc-400">
+        Loading workspace...
       </div>
     );
   }
 
-  return (
-    <div style={{ padding: 40 }}>
-      <p>Вошёл как: {user.name || user.email}</p>
-      <button onClick={logout}>Выйти</button>
-    </div>
-  );
-}
-
-export default function App() {
-  return (
-    <AuthProvider>
-      <MainContent />
-    </AuthProvider>
-  );
+  return user ? <DashboardPage /> : <LandingPage />;
 }
