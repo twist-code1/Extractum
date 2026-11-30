@@ -1,7 +1,5 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { EngineModule } from './engine/engine.module.js';
 import { ProjectsModule } from './projects/projects.module.js';
 import { ParagraphsModule } from './paragraphs/paragraphs.module.js';
@@ -25,7 +23,5 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     AuthModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
