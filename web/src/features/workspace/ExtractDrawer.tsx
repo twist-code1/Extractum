@@ -1,32 +1,25 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import type { DrawerState, WorkspaceExtract, WorkspaceProject } from './types';
 
 interface ExtractDrawerProps {
   drawerState: DrawerState;
   projects: WorkspaceProject[];
-  activeProjectId: string;
+  activeProjectId: number | null;
   extract: WorkspaceExtract | null;
+  width: number;
   onClose: () => void;
-  onSaveDetails: (extractId: string, notes: string, tags: string[]) => void;
+  onSaveDetails: (
+    extractId: number,
+    payload: {
+      quote: string;
+      sourceUrl: string;
+    }
+  ) => Promise<void> | void;
   onCreateExtract: (payload: {
-    projectId: string;
+    projectId: number;
     quote: string;
-    sourceTitle: string;
     sourceUrl: string;
-    tags: string[];
-    notes: string;
-  }) => void;
-}
-
-function parseTags(raw: string): string[] {
-  return Array.from(
-    new Set(
-      raw
-        .split(',')
-        .map((item) => item.trim().replace(/^#/, '').toLowerCase())
-        .filter(Boolean)
-    )
-  );
+  }) => Promise<void> | void;
 }
 
 export function ExtractDrawer({
@@ -34,6 +27,7 @@ export function ExtractDrawer({
   projects,
   activeProjectId,
   extract,
+  width,
   onClose,
   onSaveDetails,
   onCreateExtract,
@@ -51,8 +45,9 @@ export function ExtractDrawer({
       />
 
       <aside
+        style={{ '--drawer-width': `${width}px` } as CSSProperties}
         aria-label={drawerState.mode === 'create' ? 'Add new extract' : 'Extract inspector'}
-        className="fixed inset-y-0 right-0 z-40 w-full sm:w-96 shrink-0 border-l border-zinc-800 bg-zinc-900/95 xl:bg-zinc-900/90 flex flex-col xl:static"
+        className="fixed inset-y-0 right-0 z-40 w-full sm:w-96 xl:w-[var(--drawer-width)] shrink-0 border-l border-zinc-800/90 bg-zinc-900/95 xl:bg-zinc-900/85 flex flex-col xl:static"
       >
         {drawerState.mode === 'inspect' && extract ? (
           <InspectPanel
@@ -64,9 +59,7 @@ export function ExtractDrawer({
         ) : (
           <CreatePanel
             projects={projects}
-            defaultProjectId={
-              activeProjectId !== 'all' ? activeProjectId : (projects[0]?.id ?? '')
-            }
+            defaultProjectId={activeProjectId ?? projects[0]?.id ?? 0}
             onClose={onClose}
             onCreate={onCreateExtract}
           />
@@ -79,19 +72,37 @@ export function ExtractDrawer({
 interface InspectPanelProps {
   extract: WorkspaceExtract;
   onClose: () => void;
-  onSave: (extractId: string, notes: string, tags: string[]) => void;
+  onSave: (
+    extractId: number,
+    payload: {
+      quote: string;
+      sourceUrl: string;
+    }
+  ) => Promise<void> | void;
 }
 
 function InspectPanel({ extract, onClose, onSave }: InspectPanelProps) {
-  const [notes, setNotes] = useState(extract.notes);
-  const [tagsInput, setTagsInput] = useState(extract.tags.join(', '));
+  const [quote, setQuote] = useState(extract.quote);
+  const [sourceUrl, setSourceUrl] = useState(extract.sourceUrl);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSave(extract.id, notes.trim(), parseTags(tagsInput));
-    setSavedNotice(true);
-    window.setTimeout(() => setSavedNotice(false), 1500);
+    if (!quote.trim() || isSaving) {
+      return;
+    }
+    setIsSaving(true);
+    try {
+      await onSave(extract.id, {
+        quote: quote.trim(),
+        sourceUrl: sourceUrl.trim() || 'https://extractum.dev',
+      });
+      setSavedNotice(true);
+      window.setTimeout(() => setSavedNotice(false), 1500);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -123,76 +134,55 @@ function InspectPanel({ extract, onClose, onSave }: InspectPanelProps) {
       <form onSubmit={handleSubmit} className="flex-1 min-h-0 flex flex-col">
         <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-dark">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-2">
-              Captured Quote
-            </div>
-            <blockquote className="border-l-2 border-[#FFBF00] pl-3 text-[13px] leading-relaxed text-zinc-100">
-              “{extract.quote}”
-            </blockquote>
-          </div>
-
-          <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3 space-y-1.5">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-              Source Provenance
-            </div>
-            <p className="text-xs font-medium text-zinc-200">{extract.sourceTitle}</p>
-            <a
-              href={extract.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="block font-mono text-[11px] text-zinc-400 hover:text-zinc-200 truncate"
-            >
-              {extract.sourceUrl}
-            </a>
-            <p className="font-mono text-[10px] text-zinc-500 pt-0.5">
-              Saved {extract.savedAt}
-            </p>
-          </div>
-
-          <div>
             <label
-              htmlFor="inspect-tags"
+              htmlFor="inspect-quote"
               className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5"
             >
-              Tags (comma separated)
+              Captured Quote
             </label>
-            <input
-              id="inspect-tags"
-              type="text"
-              value={tagsInput}
-              onChange={(event) => setTagsInput(event.target.value)}
-              placeholder="webgpu, embeddings, sync"
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
+            <textarea
+              id="inspect-quote"
+              required
+              rows={6}
+              value={quote}
+              onChange={(event) => setQuote(event.target.value)}
+              className="w-full rounded-md border border-zinc-800 border-l-2 border-l-[#FFBF00] bg-zinc-950 px-3 py-2 text-[13px] leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none resize-none"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="inspect-notes"
-              className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5"
-            >
-              Research Notes
-            </label>
-            <textarea
-              id="inspect-notes"
-              rows={5}
-              value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              placeholder="Add local context or synthesis notes..."
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none resize-none"
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label
+                htmlFor="inspect-source-url"
+                className="font-mono text-[10px] uppercase tracking-wider text-zinc-500"
+              >
+                Source URL
+              </label>
+              <span className="font-mono text-[10px] text-zinc-500">
+                Saved {extract.savedAt}
+              </span>
+            </div>
+            <input
+              id="inspect-source-url"
+              type="url"
+              value={sourceUrl}
+              onChange={(event) => setSourceUrl(event.target.value)}
+              placeholder="https://example.com/article"
+              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-[11px] text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="shrink-0 border-t border-zinc-800 p-4 flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] text-[#FFBF00]">
-            {savedNotice ? 'Saved locally' : ''}
+            {savedNotice ? 'Saved' : ''}
           </span>
           <button
             type="submit"
-            className="px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-medium transition-colors cursor-pointer"
+            disabled={isSaving}
+            className="px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white disabled:opacity-50 text-xs font-medium transition-colors cursor-pointer"
           >
-            Save changes
+            {isSaving ? 'Saving...' : 'Save changes'}
           </button>
         </div>
       </form>
@@ -202,16 +192,13 @@ function InspectPanel({ extract, onClose, onSave }: InspectPanelProps) {
 
 interface CreatePanelProps {
   projects: WorkspaceProject[];
-  defaultProjectId: string;
+  defaultProjectId: number;
   onClose: () => void;
   onCreate: (payload: {
-    projectId: string;
+    projectId: number;
     quote: string;
-    sourceTitle: string;
     sourceUrl: string;
-    tags: string[];
-    notes: string;
-  }) => void;
+  }) => Promise<void> | void;
 }
 
 function CreatePanel({
@@ -220,27 +207,27 @@ function CreatePanel({
   onClose,
   onCreate,
 }: CreatePanelProps) {
-  const [projectId, setProjectId] = useState(defaultProjectId);
+  const [projectId, setProjectId] = useState<number>(defaultProjectId);
   const [quote, setQuote] = useState('');
-  const [sourceTitle, setSourceTitle] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
-  const [tagsInput, setTagsInput] = useState('');
-  const [notes, setNotes] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!quote.trim() || !projectId) {
+    if (!quote.trim() || !projectId || isSubmitting) {
       return;
     }
 
-    onCreate({
-      projectId,
-      quote: quote.trim(),
-      sourceTitle: sourceTitle.trim() || 'Untitled Source',
-      sourceUrl: sourceUrl.trim() || 'https://extractum.dev',
-      tags: parseTags(tagsInput),
-      notes: notes.trim(),
-    });
+    setIsSubmitting(true);
+    try {
+      await onCreate({
+        projectId,
+        quote: quote.trim(),
+        sourceUrl: sourceUrl.trim() || 'https://extractum.dev',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -281,7 +268,7 @@ function CreatePanel({
             <select
               id="create-project"
               value={projectId}
-              onChange={(event) => setProjectId(event.target.value)}
+              onChange={(event) => setProjectId(Number(event.target.value))}
               className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-[#FFBF00] focus:outline-none"
             >
               {projects.map((project) => (
@@ -302,28 +289,11 @@ function CreatePanel({
             <textarea
               id="create-quote"
               required
-              rows={4}
+              rows={6}
               value={quote}
               onChange={(event) => setQuote(event.target.value)}
               placeholder="Paste highlighted paragraph..."
               className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none resize-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="create-title"
-              className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5"
-            >
-              Source Title
-            </label>
-            <input
-              id="create-title"
-              type="text"
-              value={sourceTitle}
-              onChange={(event) => setSourceTitle(event.target.value)}
-              placeholder="Article or specification title"
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
             />
           </div>
 
@@ -343,40 +313,6 @@ function CreatePanel({
               className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
             />
           </div>
-
-          <div>
-            <label
-              htmlFor="create-tags"
-              className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5"
-            >
-              Tags (comma separated)
-            </label>
-            <input
-              id="create-tags"
-              type="text"
-              value={tagsInput}
-              onChange={(event) => setTagsInput(event.target.value)}
-              placeholder="webgpu, local-first"
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="create-notes"
-              className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5"
-            >
-              Notes
-            </label>
-            <textarea
-              id="create-notes"
-              rows={3}
-              value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              placeholder="Optional context..."
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none resize-none"
-            />
-          </div>
         </div>
 
         <div className="shrink-0 border-t border-zinc-800 p-4 flex items-center justify-end gap-2">
@@ -389,9 +325,10 @@ function CreatePanel({
           </button>
           <button
             type="submit"
-            className="px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-medium transition-colors cursor-pointer"
+            disabled={isSubmitting}
+            className="px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white disabled:opacity-50 text-xs font-medium transition-colors cursor-pointer"
           >
-            Save extract
+            {isSubmitting ? 'Saving...' : 'Save extract'}
           </button>
         </div>
       </form>

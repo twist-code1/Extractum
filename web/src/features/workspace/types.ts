@@ -7,23 +7,20 @@ export interface WorkspaceUser {
 }
 
 export interface WorkspaceProject {
-  id: string;
+  id: number;
   name: string;
 }
 
 export interface WorkspaceExtract {
-  id: string;
-  projectId: string;
+  id: number;
+  projectId: number;
   quote: string;
-  sourceTitle: string;
   sourceUrl: string;
   domain: string;
   savedAt: string;
-  tags: string[];
-  notes: string;
 }
 
 export type DrawerState =
   | { mode: 'closed' }
   | { mode: 'create' }
-  | { mode: 'inspect'; extractId: string };
+  | { mode: 'inspect'; extractId: number };

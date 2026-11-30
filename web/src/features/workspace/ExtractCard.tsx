@@ -7,8 +7,8 @@ interface ExtractCardProps {
   viewMode: ViewMode;
   matchScore?: number;
   isSelected: boolean;
-  onInspect: (extractId: string) => void;
-  onDelete: (extractId: string) => void;
+  onInspect: (extractId: number) => void;
+  onDelete: (extractId: number) => void;
 }
 
 export function ExtractCard({
@@ -34,10 +34,10 @@ export function ExtractCard({
 
   return (
     <article
-      className={`group rounded-lg border bg-zinc-900/60 p-4 flex flex-col justify-between gap-3 transition-colors ${
+      className={`group rounded-xl border bg-zinc-900/55 p-4 flex flex-col justify-between gap-3 transition-all duration-150 ${
         isSelected
-          ? 'border-zinc-600 bg-zinc-900'
-          : 'border-zinc-800 hover:border-zinc-700'
+          ? 'border-zinc-600 bg-zinc-900/95'
+          : 'border-zinc-800/90 hover:border-zinc-700/90 hover:bg-zinc-900/80'
       } ${viewMode === 'list' ? 'sm:flex-row sm:items-start sm:gap-5' : ''}`}
     >
       <div className="min-w-0 flex-1 space-y-3">
@@ -150,17 +150,6 @@ export function ExtractCard({
         >
           “{extract.quote}”
         </blockquote>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {extract.tags.map((tag) => (
-            <span
-              key={tag}
-              className="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-800/80 text-zinc-300"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
       </div>
 
       <div
@@ -189,9 +178,7 @@ export function ExtractCard({
               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
               <path d="M2 12h20" />
             </svg>
-            <span className="font-mono text-zinc-500 shrink-0">{extract.domain}</span>
-            <span className="text-zinc-600 shrink-0">/</span>
-            <span className="truncate">{extract.sourceTitle}</span>
+            <span className="font-mono text-zinc-400 truncate">{extract.domain}</span>
             <svg
               className="w-3 h-3 text-zinc-500 shrink-0"
               viewBox="0 0 24 24"

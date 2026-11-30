@@ -1,15 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import type { WorkspaceProject, WorkspaceUser } from './types';
 
 interface WorkspaceSidebarProps {
   projects: WorkspaceProject[];
-  activeProjectId: string;
-  extractCounts: Record<string, number>;
+  activeProjectId: number | null;
+  extractCounts: Record<number, number>;
   user: WorkspaceUser;
+  width: number;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
-  onSelectProject: (projectId: string) => void;
-  onCreateProject: (name: string) => void;
+  onSelectProject: (projectId: number) => void;
+  onCreateProject: (name: string) => Promise<void> | void;
   onLogout?: () => void;
 }
 
@@ -18,6 +19,7 @@ export function WorkspaceSidebar({
   activeProjectId,
   extractCounts,
   user,
+  width,
   isMobileOpen,
   onCloseMobile,
   onSelectProject,
@@ -26,19 +28,25 @@ export function WorkspaceSidebar({
 }: WorkspaceSidebarProps) {
   const [isAddingProject, setIsAddingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = newProjectName.trim();
-    if (!trimmed) {
+    if (!trimmed || isSubmitting) {
       return;
     }
-    onCreateProject(trimmed);
-    setNewProjectName('');
-    setIsAddingProject(false);
+    setIsSubmitting(true);
+    try {
+      await onCreateProject(trimmed);
+      setNewProjectName('');
+      setIsAddingProject(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleSelect = (projectId: string) => {
+  const handleSelect = (projectId: number) => {
     onSelectProject(projectId);
     onCloseMobile();
   };
@@ -54,7 +62,8 @@ export function WorkspaceSidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 shrink-0 border-r border-zinc-800 bg-zinc-950 lg:bg-zinc-900/60 flex flex-col justify-between transition-transform duration-150 lg:static lg:translate-x-0 ${
+        style={{ '--sidebar-width': `${width}px` } as CSSProperties}
+        className={`fixed inset-y-0 left-0 z-40 w-72 lg:w-[var(--sidebar-width)] shrink-0 border-r border-zinc-800/90 bg-zinc-950 lg:bg-zinc-900/50 flex flex-col justify-between transition-transform duration-150 lg:static lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -138,8 +147,9 @@ export function WorkspaceSidebar({
                   value={newProjectName}
                   onChange={(event) => setNewProjectName(event.target.value)}
                   placeholder="Project name..."
+                  disabled={isSubmitting}
                   autoFocus
-                  className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
+                  className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none disabled:opacity-50"
                 />
               </form>
             )}
