@@ -1,23 +1,17 @@
 export interface PopupProject {
-  id: string;
+  id: number;
   name: string;
 }
 
 export interface PopupExtract {
-  id: string;
-  projectId: string;
+  id: number;
+  projectId: number;
   quote: string;
   sourceUrl: string;
   domain: string;
 }
 
 export type PopupTab = 'capture' | 'saved';
-
-export const INITIAL_PROJECTS: PopupProject[] = [
-  { id: 'webgpu-ai', name: 'WebGPU & Local AI' },
-  { id: 'backend', name: 'Backend Architecture' },
-  { id: 'research', name: 'Research Notes' },
-];
 
 export function extractDomain(rawUrl: string): string {
   try {

@@ -2,9 +2,18 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  dev: {
+    server: {
+      port: 3001,
+      strictPort: true,
+    },
+  },
   manifest: {
     name: 'Extractum',
     description: 'DOM article parser, YouTube transcript extractor & OCR clipper',
+    externally_connectable: {
+      matches: ['http://localhost:5173/*'],
+    },
     icons: {
       16: 'favicon.png',
       32: 'favicon.png',

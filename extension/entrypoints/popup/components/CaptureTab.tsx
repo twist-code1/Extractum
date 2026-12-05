@@ -3,15 +3,18 @@ import { extractDomain, type PopupProject } from '../types';
 
 interface CaptureTabProps {
   projects: PopupProject[];
-  selectedProjectId: string;
+  selectedProjectId: number | null;
   sourceUrl: string;
   quote: string;
   savedNotice: string | null;
+  parsing: boolean;
+  parseError: string | null;
   onChangeSourceUrl: (url: string) => void;
   onChangeQuote: (quote: string) => void;
-  onSelectProject: (projectId: string) => void;
+  onSelectProject: (projectId: number) => void;
   onCreateProject: (name: string) => void;
   onSaveExtract: (event: FormEvent<HTMLFormElement>) => void;
+  onSiteParse: () => void;
 }
 
 export function CaptureTab({
@@ -20,11 +23,14 @@ export function CaptureTab({
   sourceUrl,
   quote,
   savedNotice,
+  parsing,
+  parseError,
   onChangeSourceUrl,
   onChangeQuote,
   onSelectProject,
   onCreateProject,
   onSaveExtract,
+  onSiteParse
 }: CaptureTabProps) {
   const [isAddingProject, setIsAddingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
@@ -171,9 +177,19 @@ export function CaptureTab({
         />
       </div>
 
-      <button type="submit" disabled={!quote.trim()} className="ext-btn-primary">
+      <button type="submit" disabled={!quote.trim() || !selectedProject} className="ext-btn-primary">
         <span>Save to {selectedProject?.name ?? 'Project'}</span>
       </button>
+      <button
+        type="button"
+        disabled={parsing}
+        className="ext-btn-primary"
+        onClick={onSiteParse}
+      >
+        <span>{parsing ? 'Extracting...' : 'Extract the information from this site'}</span>
+      </button>
+
+{parseError && <div role="alert">{parseError}</div>}
 
       {savedNotice && <div className="ext-saved-toast">{savedNotice}</div>}
     </form>

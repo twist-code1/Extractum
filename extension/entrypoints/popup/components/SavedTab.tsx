@@ -4,10 +4,10 @@ interface SavedTabProps {
   projectName: string;
   extracts: PopupExtract[];
   searchQuery: string;
-  copiedId: string | null;
+  copiedId: number | null;
   onChangeSearch: (query: string) => void;
   onCopy: (item: PopupExtract) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: number) => void;
 }
 
 export function SavedTab({
