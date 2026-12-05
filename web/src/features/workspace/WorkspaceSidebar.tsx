@@ -11,6 +11,7 @@ interface WorkspaceSidebarProps {
   onCloseMobile: () => void;
   onSelectProject: (projectId: number) => void;
   onCreateProject: (name: string) => Promise<void> | void;
+  onDeleteProject: (projectId: number) => Promise<void> | void;
   onLogout?: () => void;
 }
 
@@ -24,6 +25,7 @@ export function WorkspaceSidebar({
   onCloseMobile,
   onSelectProject,
   onCreateProject,
+  onDeleteProject,
   onLogout,
 }: WorkspaceSidebarProps) {
   const [isAddingProject, setIsAddingProject] = useState(false);
@@ -160,33 +162,63 @@ export function WorkspaceSidebar({
                   const isActive = activeProjectId === project.id;
                   const count = extractCounts[project.id] ?? 0;
                   return (
-                    <button
+                    <div
                       key={project.id}
-                      type="button"
-                      onClick={() => handleSelect(project.id)}
-                      className={`w-full flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-zinc-800/80 text-zinc-100 border border-zinc-700/80'
-                          : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 border border-transparent'
-                      }`}
+                      className="group flex items-center gap-1"
                     >
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isActive ? 'bg-[#FFBF00]' : 'bg-zinc-700'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span className="truncate font-medium">{project.name}</span>
-                      </span>
-                      <span
-                        className={`font-mono text-[10px] shrink-0 ${
-                          isActive ? 'text-[#FFBF00]' : 'text-zinc-500'
+                      <button
+                        type="button"
+                        onClick={() => handleSelect(project.id)}
+                        className={`min-w-0 flex-1 flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-zinc-800/80 text-zinc-100 border border-zinc-700/80'
+                            : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 border border-transparent'
                         }`}
                       >
-                        {count}
-                      </span>
-                    </button>
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              isActive ? 'bg-[#FFBF00]' : 'bg-zinc-700'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className="truncate font-medium">{project.name}</span>
+                        </span>
+                        <span
+                          className={`font-mono text-[10px] shrink-0 ${
+                            isActive ? 'text-[#FFBF00]' : 'text-zinc-500'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (window.confirm(`Delete “${project.name}” and all its extracts?`)) {
+                            void onDeleteProject(project.id);
+                          }
+                        }}
+                        title={`Delete ${project.name}`}
+                        aria-label={`Delete ${project.name}`}
+                        className="shrink-0 rounded p-1 text-zinc-500 hover:text-red-300 focus-visible:text-red-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                      >
+                        <svg
+                          className="w-3.5 h-3.5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </div>
                   );
                 })}
               </nav>
