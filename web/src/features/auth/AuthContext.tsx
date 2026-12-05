@@ -54,6 +54,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     localStorage.setItem('accessToken', data.accessToken);
     await fetchMe();
+
+    const extensionId = import.meta.env.VITE_EXTENSION_ID;
+    if (!extensionId || typeof chrome === 'undefined' || !chrome.runtime?.sendMessage) {
+      return;
+    }
+
+    type HandoffResponse = { ok: true } | { ok: false; error: string };
+
+    try {
+      const { data: rawCode } = await apiClient.post<string>('/auth/extension/handoff');
+
+      chrome.runtime.sendMessage(
+        extensionId,
+        { type: 'AUTH_HANDOFF', rawCode },
+        (response?: HandoffResponse) => {
+          if (chrome.runtime.lastError || !response?.ok) {
+            console.error('Failed to pass sign-in to the extension');
+          }
+        }
+      );
+    } catch (error) {
+      console.error('Failed to create extension sign-in handoff', error);
+    }
   };
 
   const logout = () => {
