@@ -305,6 +305,32 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
     }
   };
 
+  const handleDeleteProject = async (projectId: number) => {
+    setErrorMessage(null);
+    try {
+      await extractumApi.projects.delete(projectId);
+      const remainingProjects = projects.filter((project) => project.id !== projectId);
+      setProjects(remainingProjects);
+      setExtracts((prev) => prev.filter((extract) => extract.projectId !== projectId));
+      if (activeProjectId === projectId) {
+        setActiveProjectId(remainingProjects[0]?.id ?? null);
+      }
+      if (
+        drawerState.mode === 'inspect' &&
+        extracts.some(
+          (extract) =>
+            extract.id === drawerState.extractId && extract.projectId === projectId
+        )
+      ) {
+        setDrawerState({ mode: 'closed' });
+      }
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : 'Failed to delete project'
+      );
+    }
+  };
+
   const handleSaveDetails = async (
     extractId: number,
     payload: {
@@ -392,6 +418,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
         onSelectProject={setActiveProjectId}
         onCreateProject={handleCreateProject}
+        onDeleteProject={handleDeleteProject}
         onLogout={onLogout}
       />
 

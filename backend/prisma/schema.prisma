@@ -8,12 +8,25 @@ generator client {
 }
 
 model User {
-  id        Int        @id @default(autoincrement())
-  email     String     @unique
-  googleId  String     @unique
-  name      String?
-  avatarUrl String?
-  projects  Projects[]
+  id                Int                @id @default(autoincrement())
+  email             String             @unique
+  googleId          String             @unique
+  name              String?
+  avatarUrl         String?
+  projects          Projects[]
+  extensionHandoffs ExtensionHandoff[]
+}
+
+model ExtensionHandoff {
+  id         String    @id @default(cuid())
+  codeHash   String    @unique
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([expiresAt])
 }
 
 model Projects {
@@ -34,3 +47,4 @@ model Paragraphs {
   projectId  Int
   project    Projects @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
+

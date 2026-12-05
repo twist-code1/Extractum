@@ -12,3 +12,5 @@ build/
 docker-data/
 generated/
 migrations/
+.wxt/
+.output/

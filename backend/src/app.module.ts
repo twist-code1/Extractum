@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { EngineModule } from './engine/engine.module.js';
 import { ProjectsModule } from './projects/projects.module.js';
 import { ParagraphsModule } from './paragraphs/paragraphs.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -17,7 +16,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'backend',
     }),
     PrismaModule,
-    EngineModule,
     ProjectsModule,
     ParagraphsModule,
     UsersModule,
