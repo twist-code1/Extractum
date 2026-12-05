@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ViewMode, WorkspaceExtract } from './types';
 
 interface ExtractCardProps {
@@ -21,6 +21,25 @@ export function ExtractCard({
   onDelete,
 }: ExtractCardProps) {
   const [copied, setCopied] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isLong, setIsLong] = useState(false);
+  const quoteRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const quoteElement = quoteRef.current;
+    if (!quoteElement || isExpanded) {
+      return;
+    }
+
+    const checkOverflow = () => {
+      setIsLong(quoteElement.scrollHeight > quoteElement.clientHeight + 1);
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(quoteElement);
+    return () => observer.disconnect();
+  }, [extract.quote, isExpanded, viewMode]);
 
   const handleCopy = async () => {
     try {
@@ -144,12 +163,29 @@ export function ExtractCard({
           </div>
         </div>
 
-        <blockquote
-          onClick={() => onInspect(extract.id)}
-          className="border-l-2 border-[#FFBF00] pl-3 text-[13px] leading-relaxed text-zinc-100 cursor-pointer"
-        >
-          “{extract.quote}”
-        </blockquote>
+        <div>
+          <blockquote
+            ref={quoteRef}
+            onClick={() => onInspect(extract.id)}
+            style={{
+              maxHeight: isExpanded ? 'none' : '7.5rem',
+              overflow: 'hidden',
+            }}
+            className="border-l-2 border-[#FFBF00] pl-3 text-[13px] leading-relaxed text-zinc-100 cursor-pointer whitespace-pre-wrap break-words"
+          >
+            “{extract.quote}”
+          </blockquote>
+          {isLong && (
+            <button
+              type="button"
+              onClick={() => setIsExpanded((expanded) => !expanded)}
+              className="mt-1 ml-3 text-xs text-[#FFBF00] hover:text-amber-300 cursor-pointer"
+              aria-expanded={isExpanded}
+            >
+              {isExpanded ? 'Less' : 'More…'}
+            </button>
+          )}
+        </div>
       </div>
 
       <div
