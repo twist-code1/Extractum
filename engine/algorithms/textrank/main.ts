@@ -1,0 +1,21 @@
+import { tokenizeSentences } from "./tokenizeSentences";
+import { buildMatrix } from "./buildMatrix";
+import { rankSentences } from "./rankSentences";
+// const text = "Fishes make up one of the most diverse groups of vertebrates on Earth, inhabiting nearly every aquatic environment from sunlit coral reefs to the pitch-black depths of the ocean floor. Using specialized gills to extract oxygen from water and fins to steer and propel themselves, they have adapted to survive in conditions ranging from freezing polar seas to warm freshwater rivers. Whether traveling in shimmering schools for protection or hunting alone as apex predators, fishes play an essential role in keeping aquatic ecosystems balanced and healthy."
+const text = `A fish is an aquatic, anamniotic, gill-bearing vertebrate with a tough cranium to protect the brain. Many fish have fins that they use for directional stability and propulsion. Fish can be grouped into the more basal jawless fish and the more common jawed fish, the latter including all living cartilaginous and bony fish, as well as the extinct placoderms and acanthodians. Tetrapods are descended from fish, so in a break from the long tradition of grouping all fish into a single class (Pisces), modern phylogenetics views fish as a paraphyletic group that includes all vertebrates except tetrapods. To treat fish as a monophyletic group, one would have to classify tetrapods as a clade/subgroup of specialized fish, which would make "fish" and "vertebrates" synonyms. In English, the plural of "fish" is fish when referring to individuals and fishes when referring to species.
+
+Most fish are cold-blooded, their body temperature varying with the surrounding water, though some large, active swimmers like the white shark and tuna can maintain a higher core temperature. Many fish can communicate acoustically with each other, such as during courtship displays. The study of fish is known as ichthyology.
+
+There are over 33,000 extant species of fish, easily the largest group of vertebrates and more than all species of the other traditional classes, namely amphibians, reptiles, birds, and mammals, combined. Most fish belong to the class Actinopterygii, the ray-finned fishes, which accounts for approximately half of all living vertebrates.
+
+The earliest fish appeared during the Cambrian as small filter feeders; they continued to evolve through the Paleozoic, diversifying into many forms. The earliest fish with dedicated respiratory gills and paired fins, the ostracoderms, had heavy bony plates that served as protective exoskeletons against invertebrate predators. The first fish with jaws, the placoderms, appeared in the Silurian and greatly diversified during the Devonian, the "Age of Fishes".
+
+Bony fish, distinguished by the presence of swim bladders and later ossified endoskeletons, emerged as the dominant group of fish after the end-Devonian extinction wiped out the apex predators, the placoderms. Bony fish are further divided into lobe-finned and ray-finned fishes. About 96% of all living fish species today are teleosts- a crown group of ray-finned fish that can protrude their jaws. The tetrapods, a mostly terrestrial clade of vertebrates that have dominated the top trophic levels in both aquatic and terrestrial ecosystems since the Late Paleozoic, evolved from lobe-finned fish during the Carboniferous, developing air-breathing lungs homologous to swim bladders.
+
+Fish have been an important natural resource for humans since prehistoric times, especially as food. Commercial and subsistence fishers harvest fish in wild fisheries or farm them in ponds or breeding cages in the ocean. Fish are caught for recreation or raised by fishkeepers as ornaments for private and public exhibition in aquaria and garden ponds. Fish have had a role in human culture through the ages, serving as deities, religious symbols, and as the subjects of art, books and movies.`
+const { sentences, tokenSets } = tokenizeSentences(text);
+const matrix = buildMatrix(tokenSets);
+const rankedIndices = rankSentences(matrix);
+
+const topSentence = sentences[rankedIndices[0]];
+console.log(topSentence);
