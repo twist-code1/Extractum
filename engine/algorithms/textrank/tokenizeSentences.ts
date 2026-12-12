@@ -1,7 +1,7 @@
 import { STOP_WORDS } from "./stopwords"
-
+import { tokenization } from "../tokenization/main";
 export function tokenizeSentences(text: string){
-    const tokenization = (words: string[]): Set<string> => {
+    const tokenizeWords = (words: string[]): Set<string> => {
     const tokens = words
         .map((word) => word.toLowerCase().replace(/\p{P}/gu, ""))
         .filter((word) => word.length >= 3 && !STOP_WORDS.has(word))
@@ -10,11 +10,11 @@ export function tokenizeSentences(text: string){
     return new Set(tokens);
     };
 
-    const sentences = text.split(/[.?!]\s*/)
-    const valuableSentences = sentences.filter(sentence => sentence.split(" ").length > 4)
+    const sentences = tokenization(text)
+    const valuableSentences = sentences.filter(sentence => sentence.trim().split(/\s+/).length > 4)
 
     const tokenSets = valuableSentences.map((sentence) =>
-        tokenization(sentence.split(" "))
+        tokenizeWords(sentence.split(" "))
     );
 
     return { sentences: valuableSentences, tokenSets }

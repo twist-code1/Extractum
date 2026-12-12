@@ -25,3 +25,4 @@ export const STOP_WORDS = new Set([
   'think', 'say', 'said', 'go', 'going', 'went', 'one', 'another', 'however',
   'therefore', 'thus', 'although', 'though', 'whether', 'either', 'neither',
 ]);
+// list was created by AI
