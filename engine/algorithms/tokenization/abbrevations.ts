@@ -1,0 +1,83 @@
+export const abbreviations: string[] = [
+  "mr.", "mrs.", "ms.", "miss.", "mx.", "dr.", "prof.", "rev.", "fr.", "br.",
+  "sr.", "st.", "hon.", "rt. hon.", "pres.", "v.p.", "gov.", "lt. gov.",
+  "sen.", "rep.", "amb.", "sec.", "treas.", "supt.", "insp.", "det.", "const.",
+  "capt.", "lt.", "1st lt.", "2nd lt.", "sgt.", "sgt. maj.", "cpl.", "pvt.",
+  "pfc.", "spc.", "maj.", "col.", "lt. col.", "gen.", "brig. gen.", "maj. gen.",
+  "lt. gen.", "adm.", "vice adm.", "rear adm.", "cmdr.", "lt. cmdr.", "ens.",
+  "jr.", "sr.", "esq.", "msgr.", "card.", "archbp.", "bp.", "rab.", "ven.",
+
+  "ph.d.", "m.d.", "d.d.s.", "d.m.d.", "d.v.m.", "d.o.", "j.d.", "ll.b.",
+  "ll.m.", "ll.d.", "b.a.", "b.s.", "b.sc.", "b.eng.", "b.f.a.", "b.b.a.",
+  "m.a.", "m.s.", "m.sc.", "m.eng.", "m.f.a.", "m.b.a.", "m.ed.", "m.p.h.",
+  "ed.d.", "psy.d.", "th.d.", "d.min.", "r.n.", "l.p.n.", "n.p.", "p.a.",
+  "c.p.a.", "c.f.a.", "p.e.", "a.i.a.", "f.r.s.", "o.b.e.", "m.b.e.", "k.b.e.",
+
+  "etc.", "e.g.", "i.e.", "vs.", "v.", "cf.", "et al.", "ca.", "c.", "viz.",
+  "nb.", "n.b.", "p.s.", "p.p.s.", "q.e.d.", "q.e.f.", "r.i.p.", "a.d.",
+  "b.c.", "b.c.e.", "c.e.", "a.m.", "p.m.", "ibid.", "op. cit.", "loc. cit.",
+  "id.", "idem.", "ff.", "f.", "p.", "pp.", "vol.", "vols.", "no.", "nos.",
+  "fig.", "figs.", "eq.", "eqs.", "ch.", "chap.", "chaps.", "secs.", "pt.",
+  "pts.", "app.", "art.", "arts.", "ed.", "eds.", "trans.", "comp.", "suppl.",
+  "ref.", "refs.", "def.", "defs.", "ex.", "prob.", "sol.", "thm.", "cor.",
+  "lem.", "prop.", "fn.", "ill.", "illus.", "intro.", "pref.", "bibliog.",
+  "gloss.", "ind.", "ser.", "repr.", "abr.", "unabr.", "anon.", "pseud.",
+
+  "jan.", "feb.", "mar.", "apr.", "jun.", "jul.", "aug.", "sep.", "sept.",
+  "oct.", "nov.", "dec.", "mon.", "tue.", "tues.", "wed.", "thu.", "thur.",
+  "thurs.", "fri.", "sat.", "sun.", "yr.", "yrs.", "mo.", "mos.", "wk.",
+  "wks.", "hr.", "hrs.", "min.", "mins.", "sec.", "secs.", "ms.", "ns.",
+  "cent.", "mill.", "qtr.", "qtrs.", "fy.", "ytd.", "mtd.", "qtd.",
+
+  "ave.", "av.", "blvd.", "rd.", "str.", "ln.", "ct.", "cir.", "pl.", "sq.",
+  "ter.", "terr.", "pkwy.", "hwy.", "fwy.", "expy.", "tpke.", "rte.", "trl.",
+  "xing.", "jct.", "mt.", "mts.", "mtn.", "ft.", "is.", "isl.", "pen.",
+  "riv.", "lk.", "val.", "cyn.", "natl.", "intl.", "dist.", "twp.", "bldg.",
+  "fl.", "rm.", "ste.", "apt.", "dept.", "po.", "p.o.", "n.", "s.", "e.", "w.",
+  "ne.", "nw.", "se.", "sw.", "n.e.", "n.w.", "s.e.", "s.w.", "lat.", "long.",
+
+  "u.s.", "u.s.a.", "u.k.", "e.u.", "u.a.e.", "u.n.", "u.s.s.r.", "d.c.",
+  "ala.", "ariz.", "ark.", "calif.", "colo.", "conn.", "del.", "fla.", "ga.",
+  "ill.", "kan.", "kans.", "ky.", "la.", "md.", "mass.", "mich.", "minn.",
+  "miss.", "mont.", "neb.", "nebr.", "nev.", "n.h.", "n.j.", "n.m.", "n.y.",
+  "n.c.", "n.d.", "okla.", "ore.", "oreg.", "pa.", "penn.", "r.i.", "s.c.",
+  "s.d.", "tenn.", "tex.", "vt.", "va.", "wash.", "w.va.", "wis.", "wisc.",
+  "wyo.", "alta.", "b.c.", "man.", "n.l.", "n.s.", "ont.", "p.e.i.", "que.",
+  "sask.", "eng.", "scot.", "ire.", "aust.", "n.z.", "can.", "mex.",
+
+  "inc.", "corp.", "co.", "cos.", "ltd.", "llc.", "l.l.c.", "llp.", "l.l.p.",
+  "plc.", "p.l.c.", "bros.", "assoc.", "assn.", "mfg.", "ent.", "grp.",
+  "hldgs.", "tech.", "sys.", "svcs.", "mgmt.", "admin.", "exec.", "dir.",
+  "mgr.", "acct.", "fin.", "inv.", "bal.", "amt.", "qty.", "doz.", "ea.",
+  "est.", "max.", "min.", "avg.", "approx.", "misc.", "spec.", "specs.",
+  "std.", "var.", "tel.", "fax.", "ext.", "attn.", "acct.", "div.", "sub.",
+
+  "oz.", "fl. oz.", "lb.", "lbs.", "cwt.", "gr.", "in.", "yd.", "yds.", "mi.",
+  "lea.", "fur.", "fath.", "naut. mi.", "sq. in.", "sq. ft.", "sq. yd.",
+  "sq. mi.", "cu. in.", "cu. ft.", "cu. yd.", "qt.", "gal.", "bbl.", "bu.",
+  "pk.", "tsp.", "tbsp.", "deg.", "temp.", "alt.", "elev.", "vel.", "accel.",
+  "freq.", "cap.", "res.", "amp.", "cal.", "kcal.", "mol.", "conc.", "dil.",
+  "soln.", "bp.", "mp.", "fp.", "sp. gr.", "wt.", "ht.", "len.", "wid.",
+  "diam.", "rad.", "circum.", "dens.", "press.", "diag.", "symp.", "rx.",
+  "dx.", "hx.", "tx.", "px.", "sx.", "b.i.d.", "t.i.d.", "q.i.d.", "p.r.n.",
+  "stat.", "tab.", "tabs.", "caps.", "inj.", "sol.", "susp.", "ung.",
+
+  "pl.", "def.", "pet.", "resp.", "dist. ct.", "sup. ct.", "cir. ct.",
+  "amend.", "reg.", "regs.", "ord.", "pub. l.", "tit.", "subch.", "subsec.",
+  "para.", "subpara.", "cl.", "subcl.", "aff.", "cert.", "dep.", "mot.",
+  "obj.", "stip.", "subp.", "test.", "verd.", "juris.", "legis.", "const.",
+
+  "adj.", "adv.", "conj.", "interj.", "prep.", "pron.", "sg.", "pl.", "sing.",
+  "plur.", "masc.", "fem.", "neut.", "nom.", "gen.", "dat.", "acc.", "abl.",
+  "voc.", "inf.", "imp.", "subj.", "indic.", "part.", "ger.", "aux.", "tr.",
+  "intr.", "refl.", "colloq.", "sl.", "arch.", "obs.", "dial.", "fig.", "lit.",
+  "etym.", "syn.", "ant.", "abbr.", "acro.", "esp.", "usu.", "occ.", "orig.",
+
+  "ver.", "rel.", "dev.", "prod.", "env.", "config.", "init.", "param.",
+  "params.", "arg.", "args.", "func.", "str.", "int.", "bool.", "arr.", "dict.",
+  "elem.", "attr.", "lib.", "pkg.", "repo.", "doc.", "docs.", "img.", "vid.",
+  "aud.", "pic.", "pics.", "msg.", "msgs.", "notif.", "auth.", "pwd.", "usr.",
+  "net.", "mem.", "proc.", "hw.", "sw.", "comm.", " telecom."
+];
+
+// list was created by AI
