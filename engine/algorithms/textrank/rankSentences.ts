@@ -1,4 +1,4 @@
-export function rankSentences(matrix: number[][]){
+export function rankSentencesIdx(matrix: number[][]){
   const size = matrix.length
   const d = 0.85
   let scores = Array(size).fill(1/size)
