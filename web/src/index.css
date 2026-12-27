@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+@keyframes accent-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.65; }
+  50% { transform: translate3d(12px, -8px, 0); opacity: 1; }
+}
+
+@keyframes enter-soft {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accent-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 191 0 / 0%); }
+  50% { box-shadow: 0 0 18px -10px rgb(255 191 0 / 40%); }
+}
+
+@keyframes craft-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-accent { animation: accent-drift 9s ease-in-out infinite; }
+  .enter-soft { animation: enter-soft 420ms cubic-bezier(.2,.75,.25,1) both; }
+  .accent-breathe { animation: accent-breathe 3.8s ease-in-out infinite; }
+  .craft-button:hover .craft-icon { animation: craft-spin 4s linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
 @layer utilities {
   .scrollbar-dark {
     scrollbar-width: thin;
@@ -56,5 +86,16 @@
     background: #ffbf00;
     cursor: pointer;
     border: 2px solid #09090b;
+  }
+
+  .range-amber::-moz-range-track {
+    background: #27272a;
+    height: 4px;
+    border-radius: 9999px;
+  }
+
+  :where(button, a, input, textarea, select):focus-visible {
+    outline: 2px solid rgb(255 191 0 / 75%);
+    outline-offset: 2px;
   }
 }

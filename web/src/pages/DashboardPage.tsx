@@ -404,8 +404,8 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
       }`}
     >
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 left-1/3 h-72 w-[30rem] rounded-full bg-[#FFBF00]/[0.035] blur-3xl" />
-        <div className="absolute -bottom-36 right-1/4 h-72 w-[28rem] rounded-full bg-[#FFBF00]/[0.025] blur-3xl" />
+        <div className="ambient-accent absolute -top-32 left-1/3 h-72 w-[30rem] rounded-full bg-[#FFBF00]/[0.055] blur-3xl" />
+        <div className="ambient-accent absolute -bottom-36 right-1/4 h-72 w-[28rem] rounded-full bg-[#FFBF00]/[0.04] blur-3xl [animation-delay:-4s]" />
       </div>
 
       <WorkspaceSidebar
@@ -441,7 +441,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
       </div>
 
       <main className="relative z-10 flex-1 flex flex-col min-w-0">
-        <header className="h-14 shrink-0 border-b border-zinc-800/90 bg-zinc-950/70 backdrop-blur-sm px-4 sm:px-6 flex items-center justify-between gap-3">
+        <header className="h-16 shrink-0 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3 shadow-[0_8px_24px_-20px_rgba(0,0,0,0.9)]">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -497,7 +497,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Semantic search (Cmd+K)..."
                 aria-label="Search extracts"
-                className="w-full rounded-md border border-zinc-800 bg-zinc-900/70 pl-8 pr-8 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00]/60 focus:outline-none transition-colors"
+                className="w-full rounded-lg border border-zinc-800/90 bg-zinc-900/60 pl-8 pr-8 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/10 transition-colors focus:border-[#FFBF00]/60 focus:outline-none focus:ring-2 focus:ring-[#FFBF00]/10"
               />
               {searchQuery && (
                 <button
@@ -513,7 +513,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
 
             {viewMode === 'grid' && (
               <div
-                className="hidden md:flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 shrink-0"
+                className="hidden md:flex items-center gap-2 rounded-lg border border-zinc-800/90 bg-zinc-900/60 px-2.5 py-2 shrink-0"
                 title="Adjust card width"
               >
                 <svg
@@ -545,7 +545,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
             <div
               role="group"
               aria-label="View mode"
-              className="hidden sm:flex items-center rounded-md border border-zinc-800 bg-zinc-900/70 p-0.5 shrink-0"
+                className="hidden sm:flex items-center rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-0.5 shrink-0"
             >
               <button
                 type="button"
@@ -554,8 +554,8 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                 aria-pressed={viewMode === 'grid'}
                 className={`p-1.5 rounded transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-zinc-800 text-zinc-100'
-                    : 'text-zinc-500 hover:text-zinc-300'
+                    ? 'bg-zinc-700/70 text-zinc-100 shadow-sm'
+                    : 'text-zinc-500 hover:bg-zinc-800/60 hover:text-zinc-300'
                 }`}
               >
                 <svg
@@ -581,8 +581,8 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                 aria-pressed={viewMode === 'list'}
                 className={`p-1.5 rounded transition-colors cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-zinc-800 text-zinc-100'
-                    : 'text-zinc-500 hover:text-zinc-300'
+                    ? 'bg-zinc-700/70 text-zinc-100 shadow-sm'
+                    : 'text-zinc-500 hover:bg-zinc-800/60 hover:text-zinc-300'
                 }`}
               >
                 <svg
@@ -609,9 +609,35 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
               type="button"
               disabled={activeProjectId === null}
               onClick={() => setDrawerState({ mode: 'create' })}
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100 text-zinc-950 hover:-translate-y-px hover:bg-white hover:shadow-lg hover:shadow-white/10 disabled:opacity-40 disabled:cursor-not-allowed px-3 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer"
             >
               <span>+ Add Extract</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={activeProjectId === null}
+              onClick={() => setDrawerState({ mode: 'craft' })}
+              aria-label="Craft an extract"
+              className="craft-button group relative shrink-0 inline-flex items-center gap-1.5 overflow-hidden rounded-lg border border-[#FFBF00]/60 bg-[#FFBF00] pl-2 pr-3 py-1.5 text-xs font-semibold tracking-wide text-zinc-950 shadow-[0_0_18px_-8px_rgba(255,191,0,0.8)] transition-all duration-200 hover:-translate-y-px hover:border-[#FFD34D] hover:bg-[#FFD34D] hover:shadow-[0_4px_22px_-8px_rgba(255,191,0,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBF00] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            >
+              <span
+                aria-hidden="true"
+                className="craft-icon flex h-4 w-4 items-center justify-center"
+              >
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+              <span>Craft</span>
             </button>
           </div>
         </header>
@@ -629,7 +655,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 scrollbar-dark">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 scrollbar-dark">
           {isLoading ? (
             <div className="h-full min-h-[240px] flex flex-col items-center justify-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-[#FFBF00] animate-pulse" />
@@ -637,22 +663,22 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
             </div>
           ) : activeProjectId === null ? (
             <div className="h-full min-h-[280px] flex flex-col items-center justify-center text-center px-4">
-              <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900/80 flex items-center justify-center mb-3.5">
+              <div className="w-12 h-12 rounded-2xl border border-[#FFBF00]/15 bg-gradient-to-br from-[#FFBF00]/10 to-zinc-900/80 flex items-center justify-center mb-4 shadow-lg shadow-black/10">
                 <span className="font-mono text-xs font-semibold">
                   <span className="text-[#FFBF00]">[</span>
                   <span className="text-zinc-200 px-0.5">E</span>
                   <span className="text-[#FFBF00]">]</span>
                 </span>
               </div>
-              <h2 className="text-sm font-medium text-zinc-100">
+              <h2 className="text-base font-semibold tracking-tight text-zinc-100">
                 Create your first project
               </h2>
-              <p className="mt-1 max-w-sm text-xs text-zinc-400 leading-relaxed">
+              <p className="mt-1.5 max-w-sm text-xs text-zinc-400 leading-relaxed">
                 Organize captured quotes into isolated projects with source provenance.
               </p>
               <form
                 onSubmit={handleCreateFirstProject}
-                className="mt-4 flex items-center gap-2 w-full max-w-xs"
+                className="mt-5 flex items-center gap-2 w-full max-w-sm rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-2 shadow-xl shadow-black/10"
               >
                 <input
                   type="text"
@@ -660,12 +686,12 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                   onChange={(event) => setEmptyProjectName(event.target.value)}
                   placeholder="e.g. WebGPU Research"
                   disabled={isCreatingFirstProject}
-                  className="flex-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00] focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFBF00]/70 focus:outline-none focus:ring-2 focus:ring-[#FFBF00]/10"
                 />
                 <button
                   type="submit"
                   disabled={isCreatingFirstProject || !emptyProjectName.trim()}
-                  className="shrink-0 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white disabled:opacity-40 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                  className="shrink-0 rounded-lg bg-zinc-100 text-zinc-950 hover:bg-white disabled:opacity-40 px-3 py-2 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Create
                 </button>
@@ -680,9 +706,9 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                     }
                   : undefined
               }
-              className={
+              className={`enter-soft ${
                 viewMode === 'grid' ? 'grid gap-4' : 'flex flex-col gap-3 max-w-4xl'
-              }
+              }`}
             >
               {visibleExtracts.map(({ extract, matchScore }) => (
                 <ExtractCard
@@ -700,7 +726,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
             </div>
           ) : (
             <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-4">
-              <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900/80 flex items-center justify-center mb-3">
+              <div className="w-11 h-11 rounded-2xl border border-zinc-800 bg-zinc-900/70 flex items-center justify-center mb-3.5 shadow-lg shadow-black/10">
                 <svg
                   className="w-4 h-4 text-zinc-400"
                   viewBox="0 0 24 24"
@@ -715,7 +741,7 @@ export function DashboardPage({ user = MOCK_USER, onLogout }: DashboardPageProps
                   <path d="M5 12h14" />
                 </svg>
               </div>
-              <p className="text-sm font-medium text-zinc-200">
+              <p className="text-sm font-semibold tracking-tight text-zinc-200">
                 {trimmedQuery
                   ? `No extracts matching "${searchQuery}"`
                   : `${activeProjectTitle} is empty`}

@@ -57,7 +57,7 @@ export function WorkspaceSidebar({
     <>
       {isMobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-zinc-950/80 lg:hidden"
+          className="fixed inset-0 z-30 bg-zinc-950/80 backdrop-blur-sm lg:hidden"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
@@ -171,14 +171,14 @@ export function WorkspaceSidebar({
                         onClick={() => handleSelect(project.id)}
                         className={`min-w-0 flex-1 flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-zinc-800/80 text-zinc-100 border border-zinc-700/80'
+                            ? 'bg-gradient-to-r from-[#FFBF00]/[0.12] to-zinc-800/70 text-zinc-100 border border-[#FFBF00]/25 shadow-[inset_2px_0_0_#FFBF00]'
                             : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 border border-transparent'
                         }`}
                       >
                         <span className="flex items-center gap-2 min-w-0">
                           <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isActive ? 'bg-[#FFBF00]' : 'bg-zinc-700'
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-200 ${
+                              isActive ? 'bg-[#FFBF00] shadow-[0_0_8px_#FFBF00]' : 'bg-zinc-700'
                             }`}
                             aria-hidden="true"
                           />
@@ -240,7 +240,7 @@ export function WorkspaceSidebar({
 
           <div className="flex items-center justify-between gap-2 px-1">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-md border border-zinc-800 bg-zinc-900 flex items-center justify-center font-mono text-[11px] font-medium text-zinc-200 shrink-0">
+            <div className="w-7 h-7 rounded-lg border border-[#FFBF00]/20 bg-[#FFBF00]/[0.08] flex items-center justify-center font-mono text-[11px] font-medium text-[#FFBF00] shrink-0">
                 {user.initials}
               </div>
               <div className="min-w-0">

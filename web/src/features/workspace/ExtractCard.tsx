@@ -23,7 +23,7 @@ export function ExtractCard({
   const [copied, setCopied] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLong, setIsLong] = useState(false);
-  const quoteRef = useRef<HTMLElement | null>(null);
+  const quoteRef = useRef<HTMLQuoteElement | null>(null);
 
   useEffect(() => {
     const quoteElement = quoteRef.current;
@@ -53,10 +53,10 @@ export function ExtractCard({
 
   return (
     <article
-      className={`group rounded-xl border bg-zinc-900/55 p-4 flex flex-col justify-between gap-3 transition-all duration-150 ${
+      className={`group relative overflow-hidden rounded-xl border bg-zinc-900/55 p-4 flex flex-col justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5 ${
         isSelected
-          ? 'border-zinc-600 bg-zinc-900/95'
-          : 'border-zinc-800/90 hover:border-zinc-700/90 hover:bg-zinc-900/80'
+          ? 'border-[#FFBF00]/45 bg-zinc-900/95 shadow-[0_0_24px_-16px_rgba(255,191,0,0.7)]'
+          : 'border-zinc-800/90 hover:border-[#FFBF00]/30 hover:bg-zinc-900/80 hover:shadow-[0_12px_32px_-24px_rgba(255,191,0,0.55)]'
       } ${viewMode === 'list' ? 'sm:flex-row sm:items-start sm:gap-5' : ''}`}
     >
       <div className="min-w-0 flex-1 space-y-3">
@@ -171,7 +171,7 @@ export function ExtractCard({
               maxHeight: isExpanded ? 'none' : '7.5rem',
               overflow: 'hidden',
             }}
-            className="border-l-2 border-[#FFBF00] pl-3 text-[13px] leading-relaxed text-zinc-100 cursor-pointer whitespace-pre-wrap break-words"
+            className="border-l-2 border-[#FFBF00] pl-3 text-[13px] leading-relaxed text-zinc-100 cursor-pointer whitespace-pre-wrap break-words transition-colors group-hover:border-[#FFD34D]"
           >
             “{extract.quote}”
           </blockquote>
