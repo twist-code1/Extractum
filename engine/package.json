@@ -1,0 +1,11 @@
+{
+  "name": "@extractum/engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./algorithms": "./algorithms/main.ts",
+    "./llms": "./llms/router.ts"
+  }
+}
