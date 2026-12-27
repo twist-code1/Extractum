@@ -23,4 +23,5 @@ export interface WorkspaceExtract {
 export type DrawerState =
   | { mode: 'closed' }
   | { mode: 'create' }
+  | { mode: 'craft'}
   | { mode: 'inspect'; extractId: number };
