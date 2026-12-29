@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateParagraphDto } from './dto/create-paragraph.dto.js';
 import { UpdateParagraphDto } from './dto/update-paragraph.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { pipeline } from '@extractum/engine'
 
 @Injectable()
 export class ParagraphsService {
@@ -19,10 +20,11 @@ export class ParagraphsService {
 
   async create(dto: CreateParagraphDto, userId: number) {
     await this.ensureProjectOwnership(dto.projectId, userId);
+    const processedContent = pipeline(dto.content)
     return this.prisma.paragraphs.create({
       data: {
         title: dto.title,
-        content: dto.content,
+        content: processedContent,
         sourceLink: dto.sourceLink,
         projectId: dto.projectId,
       },

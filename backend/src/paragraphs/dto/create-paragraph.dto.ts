@@ -11,7 +11,7 @@ export class CreateParagraphDto {
     sourceLink: string
 
     @IsNotEmpty()
-    content: Prisma.InputJsonValue
+    content: string
 
     @IsNotEmpty()
     @IsNumber()
