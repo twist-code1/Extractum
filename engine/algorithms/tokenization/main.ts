@@ -1,5 +1,5 @@
-import { abbreviations } from "./abbrevations"
-import { getNextWord, getPreviousWord } from "./adjacentWords"
+import { abbreviations } from "./abbrevations.js"
+import { getNextWord, getPreviousWord } from "./adjacentWords.js"
 
 const abbreviationsSet = new Set(abbreviations.map(item => item.toLowerCase()))
 

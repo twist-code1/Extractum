@@ -1,4 +1,4 @@
-import {cosineSimilarity} from "../deduplicate/cosineSimilarity.ts"
+import {cosineSimilarity} from "../deduplicate/cosineSimilarity.js"
 
 export function buildMatrix (tokenSets: Set<string>[]): number[][] {
   const size = tokenSets.length;

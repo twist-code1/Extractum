@@ -1,4 +1,4 @@
-import { generateEssay } from './generators/generateEssay';
+import { generateEssay } from './generators/generateEssay.js';
 
 export type GenerationType = 'presentation' | 'essay' | 'table';
 

@@ -1,5 +1,5 @@
-import { STOP_WORDS } from "./stopwords"
-import { tokenization } from "../tokenization/main";
+import { STOP_WORDS } from "./stopwords.js"
+import { tokenization } from "../tokenization/main.js";
 export function tokenizeSentences(text: string){
     const tokenizeWords = (words: string[]): Set<string> => {
     const tokens = words
