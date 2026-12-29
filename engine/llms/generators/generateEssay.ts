@@ -16,5 +16,5 @@ export async function generateEssay(content: string): Promise<string> {
   if (!result) {
     throw new Error('The model returned an empty response.');
   }
-  return result;
+  return "result";
 }
